@@ -1,6 +1,6 @@
 # Catalog sync report
 
-Synced at 2026-12-17T08:42:18.708Z for **SeojinSeojin**. Published games: **10**. Catalog unchanged.
+Synced at 2026-12-17T08:48:25.163Z for **SeojinSeojin**. Published games: **10**. Catalog unchanged.
 
 | Game | Deployment | Status |
 |---|---|---|
@@ -21,6 +21,6 @@ Synced at 2026-12-17T08:42:18.708Z for **SeojinSeojin**. Published games: **10**
 - Recovered deployments: none
 - Invalid arcade.json manifests: none
 - Needs review (site found, not registered): none
-- Excluded on purpose (catalog/curated.json "excluded"): 16
+- Excluded on purpose (catalog/curated.json "excluded"): 17
 
 
