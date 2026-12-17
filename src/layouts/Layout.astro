@@ -1,0 +1,131 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/atkinson-hyperlegible-next/400.css';
+import '@fontsource/atkinson-hyperlegible-next/700.css';
+import '../styles/global.css';
+import Wordmark from '../components/Wordmark.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, url, abs, clientCatalog } from '../lib/catalog';
+
+interface Props {
+  title?: string;             // page title without the site name
+  description?: string;
+  path: string;               // site-relative path, e.g. "games/duck-traffic/"
+  image?: string;             // site-relative OG image path
+  imageAlt?: string;
+  noindex?: boolean;
+  canonicalPath?: string;     // defaults to path
+  jsonld?: object | object[];
+  ogType?: string;
+  bare?: boolean;             // player page: no header/footer
+  nav?: 'games' | 'categories' | 'favorites' | 'about' | null;
+}
+const { title, description = SITE.description, path, image = 'og/arcade.jpg', imageAlt = 'Little Break Arcade: a shelf of small cozy browser games', noindex = false, canonicalPath, jsonld, ogType = 'website', bare = false, nav = null } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline.replace(/\.$/, '')}`;
+const canonical = abs(canonicalPath ?? path);
+const ogImage = abs(image);
+const links = [
+  { id: 'games', href: url('games/'), label: 'All games' },
+  { id: 'categories', href: url('categories/'), label: 'Categories' },
+  { id: 'favorites', href: url('favorites/'), label: 'Favorites' },
+  { id: 'about', href: url('about/'), label: 'About' },
+];
+const analytics = SITE.analytics?.provider && SITE.analytics?.goatcounterCode ? 'goatcounter' : null;
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+---
+<!doctype html>
+<html lang="en" data-analytics={analytics ?? undefined}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#f7eedc" />
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+  <link rel="sitemap" href={url('sitemap.xml')} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title ?? SITE.name} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {analytics && <script data-goatcounter={`https://${SITE.analytics.goatcounterCode}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
+  <script id="lba-catalog" type="application/json" set:html={JSON.stringify(clientCatalog)} />
+</head>
+<body class={bare ? 'bare' : ''}>
+  {!bare && (
+    <>
+      <a class="skip-link" href="#main">Skip to games</a>
+      <header class="site-header">
+        <div class="wrap site-header__inner">
+          <a class="home-link" href={url()} aria-label="Little Break Arcade, home"><Wordmark /></a>
+          <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+            <span class="visually-hidden">Menu</span><Icon name="menu" />
+          </button>
+          <nav id="site-nav" class="site-nav" aria-label="Main">
+            <ul>
+              {links.map((l) => (
+                <li><a href={l.href} aria-current={nav === l.id ? 'page' : undefined}>{l.label}{l.id === 'favorites' && <span class="badge" data-fav-count hidden></span>}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </>
+  )}
+  <main id="main"><slot /></main>
+  {!bare && (
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div>
+          <Wordmark />
+          <p class="foot-note">{SITE.tagline} Free to play in your browser, with no accounts and no ads.</p>
+        </div>
+        <ul class="foot-links">
+          <li><a href={url('games/')}>All games</a></li>
+          <li><a href={url('about/')}>About the arcade</a></li>
+          <li><a href={SITE.github} rel="me">Games on GitHub</a></li>
+        </ul>
+        <p class="foot-small">Favorites and recently played games are saved only in this browser.</p>
+      </div>
+    </footer>
+  )}
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>import '../scripts/ui';</script>
+</body>
+</html>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgb(247 238 220 / 0.94); backdrop-filter: saturate(1.2) blur(6px); border-bottom: 1px solid var(--line); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 68px; }
+  .home-link { text-decoration: none; border-radius: 8px; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); }
+  .site-nav a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.85rem; border-radius: var(--radius-control); color: var(--ink); text-decoration: none; font-weight: 600; font-family: var(--font-display); }
+  .site-nav a:hover { background: var(--oat-deep); }
+  .site-nav a[aria-current='page'] { background: var(--moss-tint); color: var(--moss-deep); }
+  .badge { min-width: 1.35rem; height: 1.35rem; padding: 0 0.35rem; border-radius: 999px; background: var(--berry); color: #fff; font-size: 0.75rem; display: inline-grid; place-items: center; font-family: var(--font-body); }
+  .menu-btn { display: none; }
+  @media (max-width: 720px) {
+    .menu-btn { display: inline-grid; }
+    .site-nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px -16px rgb(60 40 10 / 0.5); display: none; }
+    .site-nav.open { display: block; }
+    .site-nav ul { flex-direction: column; padding: var(--space-2) 0.875rem var(--space-4); }
+    .site-nav a { width: 100%; border-radius: 10px; min-height: 48px; font-size: 1.05rem; }
+  }
+  .site-footer { margin-top: var(--space-8); border-top: 1px solid var(--line); background: var(--oat-deep); }
+  .site-footer__inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-5) var(--space-6); padding-block: var(--space-6); }
+  .foot-note { margin-top: var(--space-3); color: var(--ink-soft); max-width: 42ch; }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); align-content: start; }
+  .foot-links a { display: inline-block; padding-block: 0.3rem; }
+  .foot-small { grid-column: 1 / -1; font-size: var(--step--1); color: var(--ink-soft); }
+  @media (max-width: 640px) { .site-footer__inner { grid-template-columns: 1fr; } }
+</style>

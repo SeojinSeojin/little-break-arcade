@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import { categories, byCategory, url, abs, SITE } from '../../lib/catalog';
+const cats = categories.filter((c) => byCategory(c.id).length > 0);
+const desc = `Browse ${SITE.name} by feel: ${cats.map((c) => c.name.toLowerCase()).join(', ')}.`;
+---
+<Layout title="Categories" description={desc} path="categories/" nav="categories"
+  jsonld={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Game categories', url: abs('categories/'), description: desc }}>
+  <div class="wrap page-head">
+    <h1>Categories</h1>
+    <p>Some games fit more than one.</p>
+    <nav aria-label="Jump to a category"><ul class="jump">{cats.map((c) => <li><a class="chip" href={`#${c.id}`}>{c.name} <span class="count">{byCategory(c.id).length}</span></a></li>)}</ul></nav>
+  </div>
+  {cats.map((c) => (
+    <section class="section wrap cat" id={c.id} aria-labelledby={`${c.id}-h`}>
+      <div class="section-head">
+        <div><h2 id={`${c.id}-h`}>{c.name}</h2><p>{c.blurb}</p></div>
+        <a class="more" href={url(`games/?category=${c.id}`)}>Filter all games by {c.name.toLowerCase()}</a>
+      </div>
+      <GameGrid games={byCategory(c.id)} from={`category-${c.id}`} />
+    </section>
+  ))}
+</Layout>
+<style>
+  .page-head { padding-block: var(--space-6) 0; }
+  .page-head > p { margin-top: var(--space-2); color: var(--ink-soft); font-size: var(--step-1); }
+  .jump { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .cat { scroll-margin-top: 5rem; }
+</style>

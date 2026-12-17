@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/catalog';
+---
+<Layout title="Page not found" description="This page isn't in the arcade." path="404/" noindex>
+  <div class="wrap nf">
+    <h1>This page wandered off</h1>
+    <p>It may have moved, or the link has a typo. The games are all still here.</p>
+    <div class="row"><a class="btn btn-moss" href={url('games/')}>See all games</a><button class="btn" type="button" data-surprise><Icon name="dice" />Surprise me</button></div>
+  </div>
+</Layout>
+<style>
+  .nf { padding-block: var(--space-8); max-width: 640px; }
+  .nf p { margin-top: var(--space-3); font-size: var(--step-1); color: var(--ink-soft); }
+  .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+</style>

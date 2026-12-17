@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { games, url, SITE, abs } from '../../lib/catalog';
+const desc = 'Little Break Arcade is an independent collection of small, free browser games made for short breaks.';
+---
+<Layout title="About" description={desc} path="about/" nav="about"
+  jsonld={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Little Break Arcade', url: abs('about/'), description: desc }}>
+  <div class="wrap about">
+    <h1>About the arcade</h1>
+    <div class="prose">
+      <p class="lede">Little Break Arcade is a small, independent collection of browser games made for short breaks: a few minutes between tasks, on the bus, or with a cup of tea.</p>
+      <p>Each game tries out one idea: packing cats into a box, untangling duck families, timing a sushi belt for hungry otters. They're free and open straight away. There's nothing to download, no account and no ads.</p>
+      <h2>How the games are made</h2>
+      <p>The games are experiments by one developer, built with a lot of help from AI coding tools and then playtested and tuned by hand. Every game here has a working public page that we check regularly. Some ideas are still being polished, so if something feels off, the source code and issue tracker for each game are on GitHub.</p>
+      <h2>Your data</h2>
+      <p>Favorites, recently played games and the games' own best scores are saved in your browser's local storage. Nothing is sent to a server, and the arcade doesn't use cookies or tracking.</p>
+      <h2>Find more</h2>
+      <ul>
+        <li><a href={url('games/')}>All {games.length} games</a></li>
+        <li><a href={SITE.github} rel="me">{SITE.githubHandle} on GitHub</a>, where every game's source code lives</li>
+        <li><a href={SITE.repo}>The arcade's own source code</a></li>
+      </ul>
+    </div>
+  </div>
+</Layout>
+<style>
+  .about { padding-block: var(--space-6) 0; }
+  .prose { max-width: 64ch; margin-top: var(--space-5); }
+  .prose p, .prose li { font-size: 1.0625rem; line-height: 1.7; }
+  .prose p + p { margin-top: var(--space-4); }
+  .lede { font-size: var(--step-1) !important; }
+  .prose h2 { font-size: var(--step-2); margin: var(--space-6) 0 var(--space-3); }
+  .prose ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+</style>

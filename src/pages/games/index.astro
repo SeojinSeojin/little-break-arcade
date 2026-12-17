@@ -1,0 +1,158 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import Icon from '../../components/Icon.astro';
+import { games, categories, byCategory, SITE, abs } from '../../lib/catalog';
+
+const cats = categories.filter((c) => byCategory(c.id).length > 0);
+// Tags shown as filters: those used by 2+ games, excluding ones every game has.
+const tagCounts = new Map<string, number>();
+games.forEach((g) => g.tags.forEach((t) => tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1)));
+const tags = [...tagCounts].filter(([, n]) => n >= 2 && n < games.length).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const sorted = [...games].sort((a, b) => (a.featured || 99) - (b.featured || 99) || a.title.localeCompare(b.title));
+const desc = `Search and filter all ${games.length} free browser games in ${SITE.name}: packing, matching, routing and physics puzzles.`;
+---
+<Layout title="All games" description={desc} path="games/" nav="games"
+  jsonld={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All games', url: abs('games/'), description: desc }}>
+  <div class="wrap page-head">
+    <h1>All games</h1>
+    <p>Every game is free and opens right in your browser.</p>
+  </div>
+
+  <div class="wrap">
+    <form class="filters" role="search" aria-label="Find a game" data-filters onsubmit="return false">
+      <div class="filters__row">
+        <label class="search">
+          <span class="visually-hidden">Search games</span>
+          <Icon name="search" />
+          <input type="search" name="q" placeholder="Search by name or idea, like “cat” or “stack”" autocomplete="off" data-q />
+        </label>
+        <label class="sort">
+          <span>Sort</span>
+          <select name="sort" data-sort>
+            <option value="featured">Our picks first</option>
+            <option value="recent">Recently added</option>
+            <option value="az">A to Z</option>
+          </select>
+        </label>
+        <button class="btn btn-small" type="button" data-random><Icon name="dice" />Random game</button>
+      </div>
+      <fieldset class="filters__group">
+        <legend>Category</legend>
+        <div class="chip-row">
+          <button type="button" class="chip" data-cat="" aria-pressed="true">All <span class="count">{games.length}</span></button>
+          {cats.map((c) => <button type="button" class="chip" data-cat={c.id} aria-pressed="false">{c.name} <span class="count">{byCategory(c.id).length}</span></button>)}
+        </div>
+      </fieldset>
+      {tags.length > 0 && (
+        <fieldset class="filters__group">
+          <legend>Tags</legend>
+          <div class="chip-row">
+            {tags.map(([t, n]) => <button type="button" class="chip chip--tag" data-tag={t} aria-pressed="false">{t} <span class="count">{n}</span></button>)}
+          </div>
+        </fieldset>
+      )}
+    </form>
+    <p class="result-count" aria-live="polite" data-count>{games.length} games</p>
+    <GameGrid games={sorted} id="game-list" label="Games" from="all-games" eagerFirst={4} />
+    <div class="empty" data-empty hidden>
+      <h2>No games match that yet</h2>
+      <p>Try a shorter word, or <button type="button" class="linkish" data-reset>show all games</button>.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { track } from '../../scripts/analytics';
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const q = form.querySelector<HTMLInputElement>('[data-q]')!;
+  const sortSel = form.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const list = document.getElementById('game-list')!;
+  const items = [...list.querySelectorAll<HTMLLIElement>(':scope > li')];
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  let cat = '';
+  const tags = new Set<string>();
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('category')) cat = params.get('category')!;
+  if (params.get('q')) q.value = params.get('q')!;
+  if (params.get('tag')) params.get('tag')!.split(',').forEach((t) => tags.add(t));
+  if (['recent', 'az'].includes(params.get('sort') || '')) sortSel.value = params.get('sort')!;
+
+  function card(li: HTMLElement) { return li.querySelector<HTMLElement>('.ticket')!; }
+  function apply(pushState = true) {
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const c = card(li);
+      const okText = words.every((w) => c.dataset.text!.includes(w));
+      const okCat = !cat || c.dataset.categories!.split(' ').includes(cat);
+      const okTags = [...tags].every((t) => c.dataset.tags!.split('|').includes(t));
+      li.hidden = !(okText && okCat && okTags);
+      if (!li.hidden) shown++;
+    }
+    const by = sortSel.value;
+    const sorted = [...items].sort((a, b) => {
+      const A = card(a).dataset, B = card(b).dataset;
+      if (by === 'az') return A.title!.localeCompare(B.title!);
+      if (by === 'recent') return B.added!.localeCompare(A.added!) || A.title!.localeCompare(B.title!);
+      return Number(A.featured) - Number(B.featured) || A.title!.localeCompare(B.title!);
+    });
+    sorted.forEach((li) => list.appendChild(li));
+    count.textContent = shown === 1 ? '1 game' : `${shown} games`;
+    empty.hidden = shown > 0;
+    form.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    form.querySelectorAll<HTMLButtonElement>('[data-tag]').forEach((b) => b.setAttribute('aria-pressed', String(tags.has(b.dataset.tag!))));
+    if (pushState) {
+      const p = new URLSearchParams();
+      if (q.value.trim()) p.set('q', q.value.trim());
+      if (cat) p.set('category', cat);
+      if (tags.size) p.set('tag', [...tags].join(','));
+      if (by !== 'featured') p.set('sort', by);
+      history.replaceState(null, '', `${location.pathname}${p.size ? `?${p}` : ''}`);
+    }
+  }
+  let searchTimer: number | undefined;
+  q.addEventListener('input', () => { apply(); clearTimeout(searchTimer); searchTimer = window.setTimeout(() => q.value.trim() && track('search', { q: q.value.trim().slice(0, 40) }), 1200); });
+  sortSel.addEventListener('change', () => apply());
+  form.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-cat],[data-tag]');
+    if (!b) return;
+    if (b.dataset.cat !== undefined) { cat = b.dataset.cat; track('filter_category', { category: cat || 'all' }); }
+    else { const t = b.dataset.tag!; tags.has(t) ? tags.delete(t) : tags.add(t); }
+    apply();
+  });
+  document.querySelector('[data-reset]')?.addEventListener('click', () => { q.value = ''; cat = ''; tags.clear(); apply(); q.focus(); });
+  document.querySelector('[data-random]')?.addEventListener('click', () => {
+    const visible = items.filter((li) => !li.hidden);
+    const pool = visible.length ? visible : items;
+    const li = pool[Math.floor(Math.random() * pool.length)];
+    track('surprise', { slug: li.dataset.slug!, from: 'games' });
+    location.href = li.querySelector<HTMLAnchorElement>('[data-card-link]')!.href;
+  });
+  apply(false);
+</script>
+
+<style>
+  .page-head { padding-block: var(--space-6) var(--space-4); }
+  .page-head p { margin-top: var(--space-2); color: var(--ink-soft); font-size: var(--step-1); }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-5) var(--space-5); background: var(--paper); border-radius: var(--radius-ticket); box-shadow: var(--shadow-ticket); }
+  .filters__row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .search { flex: 1 1 280px; display: flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 0.95rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--oat); color: var(--ink-soft); }
+  .search:focus-within { border-color: var(--moss); outline: 3px solid var(--focus); outline-offset: 2px; }
+  .search :global(svg) { width: 20px; height: 20px; flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; min-height: 44px; font-size: 1rem; color: var(--ink); }
+  .search input::placeholder { color: #7b705f; }
+  .sort { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+  .sort select { min-height: 44px; padding: 0 0.7rem; border-radius: 10px; border: 1.5px solid var(--line); background: var(--oat); }
+  .filters__group { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .filters__group legend { font-weight: 700; font-size: 0.9375rem; margin-bottom: 0.45rem; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .result-count { margin: var(--space-5) 0 var(--space-4); color: var(--ink-soft); font-weight: 600; }
+  .empty { padding: var(--space-6) 0; }
+  .empty h2 { font-size: var(--step-2); }
+  .empty p { margin-top: var(--space-2); }
+  .linkish { background: none; border: 0; padding: 0; color: var(--moss-deep); text-decoration: underline; cursor: pointer; }
+  @media (max-width: 560px) { .filters { padding: var(--space-4); } .chip-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-inline: -0.25rem; padding-inline: 0.25rem; } .chip { flex: none; } }
+</style>

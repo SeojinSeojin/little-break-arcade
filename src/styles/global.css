@@ -1,0 +1,141 @@
+/* Little Break Arcade — design tokens + base styles.
+   Plan (docs/DESIGN.md): oat paper, bark ink, moss for navigation/focus, pumpkin only for Play,
+   berry for favourites. Each game is a paper ticket; that is the one bold device. */
+:root {
+  --oat: #f7eedc;
+  --oat-deep: #efe2c8;
+  --paper: #fffbf3;
+  --ink: #2f2a22;
+  --ink-soft: #5f5546;
+  --line: #e2d3b8;
+  --moss: #46663f;
+  --moss-deep: #34502f;
+  --moss-tint: #e3ead7;
+  --pumpkin: #e0782f;
+  --pumpkin-deep: #c9631d;
+  --berry: #b4434a;
+  --focus: #2f5fa8;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.4375rem;
+  --step-3: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
+  --step-4: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-ticket: 14px;
+  --radius-control: 999px;
+  --shadow-ticket: 0 1px 0 rgb(91 66 30 / 0.14), 0 10px 22px -16px rgb(91 66 30 / 0.55);
+  --max: 1200px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--oat);
+  /* faint paper grain: an inline SVG noise tile, ~1 KB */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: var(--step-4); font-weight: 760; letter-spacing: -0.025em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+p { margin: 0; }
+a { color: var(--moss-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+@media (max-width: 480px) { .wrap { width: calc(100% - 1.75rem); } }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; border-radius: 8px; z-index: 50; }
+.skip-link:focus { top: 1rem; }
+
+/* ---------- buttons ---------- */
+.btn {
+  --bg: var(--paper); --fg: var(--ink); --bd: var(--line);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-control); border: 1.5px solid var(--bd);
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-display); font-weight: 650; font-size: 1rem; line-height: 1.1;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.btn:hover { --bd: var(--ink-soft); }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn-play { --bg: var(--pumpkin); --fg: #2a1606; --bd: var(--pumpkin-deep); box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.12); }
+.btn-play:hover { --bg: #e98a45; --bd: #a8521a; }
+.btn-moss { --bg: var(--moss); --fg: #fff; --bd: var(--moss-deep); }
+.btn-moss:hover { --bg: var(--moss-deep); }
+.btn-small { min-height: 40px; padding: 0.4rem 0.9rem; font-size: 0.9375rem; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink-soft);
+  cursor: pointer; transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.icon-btn:hover { border-color: var(--ink-soft); color: var(--ink); }
+.icon-btn svg { width: 20px; height: 20px; }
+.fav-btn[aria-pressed='true'] { color: var(--berry); border-color: #e7b9b6; background: #fbeceb; }
+.fav-btn[aria-pressed='true'] .heart { fill: currentColor; }
+
+/* ---------- chips ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0.3rem 0.95rem;
+  border-radius: var(--radius-control); border: 1.5px solid var(--line); background: var(--paper);
+  font-size: 0.9375rem; color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.chip:hover { border-color: var(--ink-soft); }
+.chip[aria-pressed='true'], .chip[aria-current='true'] { background: var(--moss); border-color: var(--moss-deep); color: #fff; }
+.chip .count { color: inherit; opacity: 0.75; font-size: 0.85em; }
+
+.tag { display: inline-block; font-size: 0.8125rem; line-height: 1.2; padding: 0.22rem 0.55rem; border-radius: 6px; background: var(--oat-deep); color: var(--ink-soft); }
+
+/* ---------- section heads ---------- */
+.section { padding-block: var(--space-7) 0; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); flex-wrap: wrap; }
+.section-head p { color: var(--ink-soft); margin-top: 0.35rem; max-width: 60ch; }
+.section-head .more { font-weight: 600; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 150%);
+  background: var(--ink); color: var(--paper); padding: 0.7rem 1.1rem; border-radius: 10px;
+  font-size: 0.9375rem; z-index: 60; transition: transform 0.25s ease, visibility 0s 0.25s; max-width: calc(100% - 2rem);
+  visibility: hidden;
+}
+.toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform 0.25s ease; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

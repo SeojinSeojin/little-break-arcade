@@ -1,0 +1,47 @@
+{
+  "thumbnail": {
+    "sm": {
+      "src": "images/games/paw-prints/thumb-480.webp",
+      "w": 480,
+      "h": 300
+    },
+    "md": {
+      "src": "images/games/paw-prints/thumb-800.webp",
+      "w": 800,
+      "h": 500
+    },
+    "lg": {
+      "src": "images/games/paw-prints/thumb-1280.webp",
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "screenshots": [
+    {
+      "orientation": "landscape",
+      "sm": {
+        "src": "images/games/paw-prints/shot-1-800.webp",
+        "w": 800,
+        "h": 500
+      },
+      "lg": {
+        "src": "images/games/paw-prints/shot-1-1600.webp",
+        "w": 1600,
+        "h": 1000
+      }
+    },
+    {
+      "orientation": "portrait",
+      "sm": {
+        "src": "images/games/paw-prints/shot-2-380.webp",
+        "w": 380,
+        "h": 822
+      },
+      "lg": {
+        "src": "images/games/paw-prints/shot-2-780.webp",
+        "w": 780,
+        "h": 1688
+      }
+    }
+  ]
+}

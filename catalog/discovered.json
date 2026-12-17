@@ -1,0 +1,216 @@
+{
+  "syncedAt": "2026-12-17T08:42:13.619Z",
+  "owner": "SeojinSeojin",
+  "repos": {
+    "autumn-pantry": {
+      "name": "autumn-pantry",
+      "repoUrl": "https://github.com/SeojinSeojin/autumn-pantry",
+      "description": "Cozy low-poly 3D puzzle game: help a squirrel stock its winter pantry (Three.js)",
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/autumn-pantry/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-06T13:27:31Z",
+      "pushedAt": "2026-12-08T05:41:41Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Autumn Pantry",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "beaver-river": {
+      "name": "beaver-river",
+      "repoUrl": "https://github.com/SeojinSeojin/beaver-river",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/beaver-river/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T20:30:08Z",
+      "pushedAt": "2026-12-15T22:38:12Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Beaver River",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "cat-in-a-box": {
+      "name": "cat-in-a-box",
+      "repoUrl": "https://github.com/SeojinSeojin/cat-in-a-box",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/cat-in-a-box/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:21:24Z",
+      "pushedAt": "2026-12-15T22:07:21Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Cat in a Box",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "duck-traffic": {
+      "name": "duck-traffic",
+      "repoUrl": "https://github.com/SeojinSeojin/duck-traffic",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/duck-traffic/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:24:24Z",
+      "pushedAt": "2026-12-15T22:02:06Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Duck Traffic",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "frog-feast": {
+      "name": "frog-feast",
+      "repoUrl": "https://github.com/SeojinSeojin/frog-feast",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/frog-feast/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:18:00Z",
+      "pushedAt": "2026-12-15T21:44:02Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Frog Feast",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "hamster-tower": {
+      "name": "hamster-tower",
+      "repoUrl": "https://github.com/SeojinSeojin/hamster-tower",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/hamster-tower/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:48:08Z",
+      "pushedAt": "2026-12-15T22:00:16Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Hamster Tower",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "honeycomb": {
+      "name": "honeycomb",
+      "repoUrl": "https://github.com/SeojinSeojin/honeycomb",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/honeycomb/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:47:00Z",
+      "pushedAt": "2026-12-15T22:33:57Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Honeycomb",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "mochi-mountain": {
+      "name": "mochi-mountain",
+      "repoUrl": "https://github.com/SeojinSeojin/mochi-mountain",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/mochi-mountain/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T20:29:43Z",
+      "pushedAt": "2026-12-15T22:20:36Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Mochi Mountain",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "paw-prints": {
+      "name": "paw-prints",
+      "repoUrl": "https://github.com/SeojinSeojin/paw-prints",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/paw-prints/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:41:21Z",
+      "pushedAt": "2026-12-15T22:21:51Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Paw Prints",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    },
+    "sushi-otter": {
+      "name": "sushi-otter",
+      "repoUrl": "https://github.com/SeojinSeojin/sushi-otter",
+      "description": null,
+      "homepage": null,
+      "deployUrl": "https://seojinseojin.github.io/sushi-otter/",
+      "hasPages": true,
+      "topics": [],
+      "createdAt": "2026-12-15T16:36:05Z",
+      "pushedAt": "2026-12-16T01:33:44Z",
+      "hasManifest": false,
+      "manifest": null,
+      "verification": {
+        "status": "ok",
+        "httpStatus": 200,
+        "pageTitle": "Sushi Otter",
+        "frameBlocked": false,
+        "checkedAt": "2026-12-17T08:42:13.619Z",
+        "lastOk": "2026-12-17T08:42:13.619Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GameCard from '../components/GameCard.astro';
+import GameGrid from '../components/GameGrid.astro';
+import MiniShelf from '../components/MiniShelf.astro';
+import Icon from '../components/Icon.astro';
+import { games, featured, usefulCategories, byCategory, SITE, url, abs, gameUrl } from '../lib/catalog';
+
+const lead = featured[0] ?? games[0];
+const picks = featured.slice(1, 5);
+const cats = usefulCategories();
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs(), description: SITE.description, inLanguage: 'en' },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Games in Little Break Arcade',
+    itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`games/${g.slug}/`), name: g.title })),
+  },
+];
+---
+<Layout path="" jsonld={jsonld}>
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero__copy">
+      <h1 id="hero-h">{SITE.tagline}</h1>
+      <p class="hero__lede">
+        {games.length} cozy little games you can play right here in your browser: squirrels, ducks, cats, otters and their friends, each with one small puzzle to enjoy. Nothing to install, no account.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn-moss" href="#all-games">Browse the games</a>
+        <button class="btn" type="button" data-surprise><Icon name="dice" />Surprise me</button>
+      </div>
+    </div>
+    <div class="hero__feature">
+      <p class="hero__label">Start here</p>
+      <GameCard game={lead} size="hero" eager headingLevel="h2" from="hero" />
+    </div>
+  </section>
+
+  <MiniShelf id="recent" title="Pick up where you left off" clearable />
+
+  {picks.length > 0 && (
+    <section class="section wrap" aria-labelledby="picks-h">
+      <div class="section-head">
+        <div><h2 id="picks-h">Hand-picked</h2><p>A few favourites to try next.</p></div>
+      </div>
+      <GameGrid games={picks} from="picks" />
+    </section>
+  )}
+
+  <section class="section wrap" aria-label="Help choosing a game">
+    <div class="duo">
+      <div class="panel panel--daily" id="daily" data-daily>
+        <h2>Today's game</h2>
+        <p class="panel__sub">A new pick every day, the same for everyone.</p>
+        <div class="daily__slot" data-daily-slot><p class="muted">Turn on JavaScript to see today's pick.</p></div>
+      </div>
+      <div class="panel panel--picker" id="picker">
+        <h2>What should I play?</h2>
+        <form class="picker" data-picker>
+          <fieldset>
+            <legend>How much time do you have?</legend>
+            <div class="chips">
+              <label class="pick"><input type="radio" name="time" value="levels" /><span>A few minutes</span></label>
+              <label class="pick"><input type="radio" name="time" value="endless" /><span>A while</span></label>
+              <label class="pick"><input type="radio" name="time" value="" checked /><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What sounds nice right now?</legend>
+            <div class="chips">
+              <label class="pick"><input type="radio" name="feel" value="no-rush" checked /><span>Taking my time</span></label>
+              <label class="pick"><input type="radio" name="feel" value="matching" /><span>Matching colours</span></label>
+              <label class="pick"><input type="radio" name="feel" value="packing" /><span>Fitting things together</span></label>
+              <label class="pick"><input type="radio" name="feel" value="routing" /><span>Finding the way</span></label>
+              <label class="pick"><input type="radio" name="feel" value="physics" /><span>Wobbly physics</span></label>
+            </div>
+          </fieldset>
+          <div class="picker__result" aria-live="polite" data-picker-result></div>
+          <button type="submit" class="btn btn-small">Suggest another</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="all-games" aria-labelledby="all-h">
+    <div class="section-head">
+      <div><h2 id="all-h">All games</h2><p>Every game here opens instantly and works with a mouse, a keyboard or a touch screen.</p></div>
+      <a class="more" href={url('games/')}>Search and filter</a>
+    </div>
+    <GameGrid games={games} from="home-all" />
+  </section>
+
+  {cats.length > 0 && (
+    <section class="section wrap" aria-labelledby="cats-h">
+      <div class="section-head"><div><h2 id="cats-h">Browse by feel</h2></div></div>
+      <ul class="cat-links">
+        {cats.map((c) => (
+          <li><a class="cat-link" href={url(`categories/#${c.id}`)}><strong>{c.name}</strong><span>{c.blurb}</span><em>{byCategory(c.id).length} games</em></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Layout>
+
+<script>
+  import { catalog, dailySlug, miniHTML } from '../scripts/shelves';
+  import { track } from '../scripts/analytics';
+
+  // Today's pick
+  const slot = document.querySelector<HTMLElement>('[data-daily-slot]');
+  const today = catalog.find((g) => g.slug === dailySlug());
+  if (slot && today) slot.innerHTML = `<ul class="daily__list">${miniHTML(today)}</ul><a class="btn btn-play btn-small" href="${today.play}" data-launch="${today.slug}" data-from="daily">Play ${today.title}</a>`;
+
+  // What should I play?
+  const form = document.querySelector<HTMLFormElement>('[data-picker]');
+  const out = document.querySelector<HTMLElement>('[data-picker-result]');
+  let lastShown = '';
+  function suggest() {
+    if (!form || !out) return;
+    const fd = new FormData(form);
+    const time = String(fd.get('time') || '');
+    const feel = String(fd.get('feel') || '');
+    let pool = catalog.filter((g) => (!feel || g.categories.includes(feel)) && (!time || g.pace === time));
+    let note = '';
+    if (!pool.length) { pool = catalog.filter((g) => !feel || g.categories.includes(feel)); note = time === 'levels' ? 'No short-level game matches that yet, so here is the closest one.' : 'Closest match:'; }
+    const choices = pool.length > 1 ? pool.filter((g) => g.slug !== lastShown) : pool;
+    const g = choices[Math.floor(Math.random() * choices.length)];
+    if (!g) return;
+    lastShown = g.slug;
+    out.innerHTML = `${note ? `<p class="muted">${note}</p>` : ''}<ul class="daily__list">${miniHTML(g)}</ul><a class="btn btn-play btn-small" href="${g.play}" data-launch="${g.slug}" data-from="picker">Play ${g.title}</a>`;
+  }
+  form?.addEventListener('change', suggest);
+  form?.addEventListener('submit', (e) => { e.preventDefault(); suggest(); track('picker_another', {}); });
+  suggest();
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--space-6) var(--space-7); align-items: center; padding-block: var(--space-6) var(--space-2); }
+  .hero__copy h1 { max-width: 13ch; text-wrap: balance; }
+  .hero__lede { margin-top: var(--space-4); font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; line-height: 1.5; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .hero__feature { position: relative; max-width: 560px; justify-self: end; width: 100%; }
+  .hero__label { font-family: var(--font-display); font-weight: 650; color: var(--moss-deep); margin-bottom: var(--space-2); }
+  /* The one orchestrated moment: the featured ticket slides up as if printed from a slot. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__feature :global(.ticket) { animation: print 0.7s cubic-bezier(.2,.8,.25,1) both 0.1s; }
+    @keyframes print { from { transform: translateY(26px) rotate(1.2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: var(--space-5); }
+    .hero__feature { justify-self: stretch; max-width: none; }
+  }
+  .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--space-5); }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+  .panel { background: var(--paper); border-radius: var(--radius-ticket); box-shadow: var(--shadow-ticket); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+  .panel h2 { font-size: var(--step-2); }
+  .panel__sub, .muted { color: var(--ink-soft); font-size: var(--step--1); }
+  .panel--daily { background: var(--moss-tint); }
+  .panel--daily :global(.daily__list a.mini) { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .panel--daily :global(.daily__list .mini img) { width: 100%; max-width: 440px; border-width: 6px; border-radius: 12px; }
+  .panel--daily :global(.daily__list .mini strong) { font-size: 1.35rem; }
+  .daily__slot, .picker__result { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+  :global(.daily__list) { list-style: none; margin: 0; padding: 0; }
+  :global(.daily__list a.mini) { display: flex; gap: 0.8rem; align-items: center; color: var(--ink); text-decoration: none; }
+  :global(.daily__list .mini img) { width: 132px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; border: 4px solid var(--accent); }
+  :global(.daily__list .mini strong) { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+  :global(.daily__list .mini span span) { display: block; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.35; }
+  .picker { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 700; margin-bottom: var(--space-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .pick { position: relative; }
+  .pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pick span { display: inline-flex; align-items: center; min-height: 40px; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--oat); font-size: 0.9375rem; }
+  .pick input:checked + span { background: var(--moss); color: #fff; border-color: var(--moss-deep); }
+  .pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pick:hover span { border-color: var(--ink-soft); }
+  .cat-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--space-3); }
+  .cat-link { display: grid; gap: 0.2rem; padding: var(--space-4) var(--space-4); border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; height: 100%; }
+  .cat-link:hover { border-color: var(--moss); }
+  .cat-link strong { font-family: var(--font-display); font-size: 1.1rem; }
+  .cat-link span { color: var(--ink-soft); font-size: 0.93rem; line-height: 1.4; }
+  .cat-link em { font-style: normal; color: var(--moss-deep); font-size: 0.875rem; font-weight: 700; margin-top: 0.2rem; }
+</style>

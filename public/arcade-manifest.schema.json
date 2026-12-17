@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seojinseojin.github.io/little-break-arcade/arcade-manifest.schema.json",
+  "title": "Little Break Arcade game manifest (arcade.json)",
+  "description": "Optional file at the root of a game repository. Lets the arcade's catalog sync discover and describe the game. Curated data in the arcade repo always wins.",
+  "type": "object",
+  "required": ["title", "tagline", "description"],
+  "properties": {
+    "title": { "type": "string", "maxLength": 40 },
+    "tagline": { "type": "string", "maxLength": 70, "description": "One short line shown on cards." },
+    "description": { "type": "string", "maxLength": 400 },
+    "playUrl": { "type": "string", "format": "uri", "description": "Defaults to the repo's GitHub Pages URL." },
+    "genre": { "type": "string", "examples": ["Placement puzzle", "Physics stacking"] },
+    "categories": { "type": "array", "items": { "enum": ["packing", "matching", "routing", "physics", "levels", "no-rush"] } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "howToPlay": { "type": "array", "items": { "type": "string" }, "maxItems": 6 },
+    "controls": {
+      "type": "object",
+      "properties": { "mouse": { "type": "string" }, "touch": { "type": "string" }, "keyboard": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "features": { "type": "array", "items": { "type": "string" } },
+    "pace": { "enum": ["levels", "endless"] },
+    "sessionNote": { "type": "string" },
+    "mobile": { "enum": ["tested", "supported", "desktop-only", "unknown"] },
+    "embed": { "type": "boolean", "description": "true if the game works inside an iframe." },
+    "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+captures/raw/
+test-results/
+.DS_Store
+captures/og-tmp.html

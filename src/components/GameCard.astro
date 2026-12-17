@@ -1,0 +1,122 @@
+---
+import Icon from './Icon.astro';
+import { url, gameUrl, playUrl, inputLabels, categoryName, type Game } from '../lib/catalog';
+
+interface Props { game: Game; size?: 'grid' | 'hero'; eager?: boolean; headingLevel?: 'h2' | 'h3'; from?: string }
+const { game: g, size = 'grid', eager = false, headingLevel = 'h3', from = 'card' } = Astro.props;
+const H = headingLevel;
+const t = g.thumbnail;
+const sizes = size === 'hero' ? '(max-width: 860px) 92vw, 560px' : '(max-width: 560px) 92vw, (max-width: 900px) 46vw, 300px';
+const inputs = inputLabels(g);
+const inputText = { mouse: 'Mouse', touch: 'Touch', keyboard: 'Keyboard' } as const;
+---
+<article
+  class={`ticket ticket--${size}`}
+  style={`--accent:${g.accent}`}
+  data-game={g.slug}
+  data-title={g.title.toLowerCase()}
+  data-text={`${g.title} ${g.tagline} ${g.description} ${g.genre} ${g.tags.join(' ')}`.toLowerCase()}
+  data-categories={g.categories.join(' ')}
+  data-tags={g.tags.join('|')}
+  data-added={g.dateAdded}
+  data-featured={g.featured || 99}
+>
+  <div class="ticket__mat">
+    {t ? (
+      <img
+        src={url(t.md.src)}
+        srcset={`${url(t.sm.src)} ${t.sm.w}w, ${url(t.md.src)} ${t.md.w}w, ${url(t.lg.src)} ${t.lg.w}w`}
+        sizes={sizes}
+        width={t.md.w}
+        height={t.md.h}
+        alt={g.thumbnailAlt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+      />
+    ) : (
+      <div class="ticket__placeholder" role="img" aria-label={`${g.title}: screenshot coming soon`}>
+        <span>{g.title}</span>
+      </div>
+    )}
+  </div>
+  <div class="ticket__stub">
+    <p class="ticket__genre">{g.genre}</p>
+    <H class="ticket__title"><a href={gameUrl(g)} data-card-link={g.slug}>{g.title}</a></H>
+    <p class="ticket__tagline">{g.tagline}</p>
+    <ul class="ticket__facts" aria-label="Details">
+      {inputs.length > 0 && (
+        <li class="ticket__inputs" aria-label={`Play with ${inputs.map((i) => inputText[i].toLowerCase()).join(', ')}`}>
+          {inputs.map((i) => <span class="input" title={inputText[i]}><Icon name={i} /></span>)}
+        </li>
+      )}
+      {g.mobile === 'desktop-only' && <li class="tag tag--warn">Desktop only</li>}
+      {size === 'hero' && g.sessionNote && <li class="ticket__session"><Icon name="clock" />{g.sessionNote}</li>}
+      {size === 'grid' && g.categories.slice(0, 1).map((c) => <li class="tag">{categoryName(c)}</li>)}
+    </ul>
+    <div class="ticket__actions">
+      <a class="btn btn-play btn-small" href={playUrl(g)} data-launch={g.slug} data-from={from}>
+        <Icon name="play" />Play<span class="visually-hidden"> {g.title}</span>
+      </a>
+      <button class="icon-btn fav-btn" type="button" data-fav={g.slug} aria-pressed="false">
+        <Icon name="heart" /><span class="visually-hidden">Save {g.title} to Favorites</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .ticket {
+    --accent: #6b7a5a;
+    position: relative;
+    display: flex; flex-direction: column;
+    background: var(--paper);
+    border-radius: var(--radius-ticket);
+    box-shadow: var(--shadow-ticket);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ticket:has(.ticket__title a:hover) { transform: translateY(-3px) rotate(-0.5deg); box-shadow: 0 1px 0 rgb(91 66 30 / 0.14), 0 16px 26px -16px rgb(91 66 30 / 0.6); }
+  /* The image sits in a mat printed in the game's own colour. */
+  .ticket__mat { padding: 7px 7px 0; background: var(--accent); border-radius: var(--radius-ticket) var(--radius-ticket) 0 0; }
+  .ticket__mat img, .ticket__placeholder { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; border-radius: 8px 8px 2px 2px; background: color-mix(in srgb, var(--accent) 35%, var(--paper)); }
+  .ticket__placeholder { display: grid; place-items: center; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: color-mix(in srgb, var(--accent) 70%, #000); background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(255 255 255 / 0.35) 14px 28px); }
+  /* Perforation: a dashed tear line with two punched notches. */
+  .ticket__stub { position: relative; flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 1.05rem 1.05rem 1rem; border-top: 2px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .ticket__stub::before, .ticket__stub::after { content: ''; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--oat); box-shadow: inset 0 1px 1px rgb(91 66 30 / 0.12); }
+  .ticket__stub::before { left: -9px; }
+  .ticket__stub::after { right: -9px; }
+  .ticket__genre { font-size: 0.8125rem; color: var(--ink-soft); }
+  .ticket__title { font-size: 1.3rem; }
+  .ticket__title a { color: var(--ink); text-decoration: none; }
+  /* The title link covers the whole ticket; buttons sit above it. */
+  .ticket__title a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-ticket); z-index: 1; }
+  .ticket__title a:focus-visible { outline: none; }
+  .ticket__title a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .ticket__tagline { color: var(--ink-soft); font-size: 0.9688rem; line-height: 1.4; }
+  .ticket__facts { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .ticket__inputs { display: inline-flex; gap: 0.15rem; color: var(--ink-soft); }
+  .input { display: inline-grid; place-items: center; width: 26px; height: 26px; }
+  .input :global(svg) { width: 18px; height: 18px; }
+  .tag--warn { background: #f6dfc6; color: #7a3b0c; }
+  .ticket__session { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; color: var(--ink-soft); }
+  .ticket__session :global(svg) { width: 16px; height: 16px; }
+  .ticket__actions { position: relative; z-index: 2; margin-top: auto; padding-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  /* Phones: grid tickets turn sideways — picture on the left, a vertical tear line, the stub on the right. */
+  @media (max-width: 560px) {
+    .ticket--grid { flex-direction: row; }
+    .ticket--grid .ticket__mat { flex: 0 0 41%; padding: 6px 0 6px 6px; border-radius: var(--radius-ticket) 0 0 var(--radius-ticket); display: flex; }
+    .ticket--grid .ticket__mat img, .ticket--grid .ticket__placeholder { aspect-ratio: auto; height: 100%; min-height: 132px; border-radius: 8px 2px 2px 8px; }
+    .ticket--grid .ticket__stub { border-top: 0; border-left: 2px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); padding: 0.7rem 0.75rem 0.7rem 0.85rem; gap: 0.15rem; min-width: 0; }
+    .ticket--grid .ticket__stub::before { top: -9px; left: -10px; }
+    .ticket--grid .ticket__stub::after { top: auto; bottom: -9px; left: -10px; right: auto; }
+    .ticket--grid .ticket__title { font-size: 1.12rem; }
+    .ticket--grid .ticket__tagline { font-size: 0.875rem; }
+    .ticket--grid .ticket__genre, .ticket--grid .tag { display: none; }
+    .ticket--grid .ticket__facts { margin-top: 0.15rem; }
+    .ticket--grid .ticket__actions { padding-top: 0.4rem; }
+  }
+  .ticket--hero .ticket__mat { padding: 10px 10px 0; }
+  .ticket--hero .ticket__title { font-size: var(--step-3); }
+  .ticket--hero .ticket__tagline { font-size: 1.05rem; }
+  .ticket--hero .ticket__stub { padding: 1.2rem 1.35rem 1.25rem; }
+</style>

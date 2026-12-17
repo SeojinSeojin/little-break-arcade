@@ -1,0 +1,23 @@
+autumn-pantry [desktop] checks 2/2 shots 4 errors 0
+autumn-pantry [mobile] checks 2/2 shots 4 errors 0
+duck-traffic [desktop] checks 16/16 shots 8 errors 0
+duck-traffic [mobile] checks 14/14 shots 8 errors 0
+hamster-tower [desktop] checks 17/17 shots 8 errors 0
+hamster-tower [mobile] checks 15/15 shots 8 errors 0
+sushi-otter [desktop] checks 11/11 shots 7 errors 0
+sushi-otter [mobile] checks 11/11 shots 7 errors 0
+paw-prints [desktop] checks 27/27 shots 8 errors 0
+paw-prints [mobile] checks 24/24 shots 8 errors 0
+beaver-river [desktop] checks 15/15 shots 8 errors 0
+beaver-river [mobile] checks 15/15 shots 8 errors 0
+cat-in-a-box [desktop] checks 11/11 shots 6 errors 0
+cat-in-a-box [mobile] checks 11/11 shots 5 errors 0
+frog-feast [desktop] checks 14/14 shots 7 errors 0
+frog-feast [mobile] checks 14/14 shots 7 errors 0
+honeycomb [desktop] checks 3/6 shots 4 errors 1 EXCEPTION page.waitForSelector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('#btn-retry') to be visible
+
+honeycomb [mobile] checks 10/10 shots 7 errors 0
+mochi-mountain [desktop] checks 10/10 shots 7 errors 0
+mochi-mountain [mobile] checks 9/9 shots 7 errors 0

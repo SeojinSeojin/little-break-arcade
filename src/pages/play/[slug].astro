@@ -1,0 +1,76 @@
+---
+// Full-window player. Embeds the game's own deployment in an iframe (never proxied).
+// Games with embed:false get a direct link to their original page instead.
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { games, url, gameUrl, type Game } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+const { game: g } = Astro.props as { game: Game };
+---
+<Layout title={`Play ${g.title}`} description={`Play ${g.title} free in your browser. ${g.tagline}`} path={`play/${g.slug}/`}
+  canonicalPath={`games/${g.slug}/`} image={`og/${g.slug}.jpg`} noindex bare>
+  <div class="player" data-player={g.slug} style={`--accent:${g.accent}`}>
+    <header class="bar">
+      <a class="bar__back" href={gameUrl(g)}><Icon name="back" /><span>About this game</span></a>
+      <a class="bar__home" href={url()}>Little Break Arcade</a>
+      <h1 class="bar__title">{g.title}</h1>
+      <div class="bar__tools">
+        <button class="icon-btn" type="button" data-fullscreen hidden><Icon name="expand" /><span class="visually-hidden">Full screen</span></button>
+        <button class="icon-btn fav-btn" type="button" data-fav={g.slug} aria-pressed="false"><Icon name="heart" /><span class="visually-hidden">Save {g.title} to Favorites</span></button>
+        <a class="icon-btn" href={g.playUrl} data-launch={g.slug} data-from="player-original"><Icon name="external" /><span class="visually-hidden">Open the original page</span></a>
+      </div>
+    </header>
+    {g.embed ? (
+      <div class="frame" data-frame>
+        <iframe src={g.playUrl} title={`${g.title} (game)`} allow="fullscreen; autoplay; gamepad; clipboard-write; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    ) : (
+      <div class="external">
+        <h2>{g.title} opens on its own page</h2>
+        <p>This game can't be shown inside the arcade, so it plays on its original site.</p>
+        <a class="btn btn-play" href={g.playUrl} data-launch={g.slug} data-from="player-external"><Icon name="play" />Play on the original page</a>
+      </div>
+    )}
+  </div>
+</Layout>
+
+<script>
+  import { recent } from '../../scripts/store';
+  const root = document.querySelector<HTMLElement>('[data-player]')!;
+  recent.add(root.dataset.player!);
+  const frameWrap = document.querySelector<HTMLElement>('[data-frame]');
+  const iframe = frameWrap?.querySelector('iframe');
+  const fsBtn = document.querySelector<HTMLButtonElement>('[data-fullscreen]');
+  if (frameWrap && fsBtn && document.fullscreenEnabled) {
+    fsBtn.hidden = false;
+    fsBtn.addEventListener('click', () => { frameWrap.requestFullscreen().then(() => iframe?.focus()).catch(() => {}); });
+  }
+  // Give the game keyboard focus once it has loaded, so arrow keys and space go to the game.
+  iframe?.addEventListener('load', () => iframe.focus());
+</script>
+
+<style>
+  :global(body.bare) { background: #1f1c17; }
+  .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  .bar { display: flex; align-items: center; gap: var(--space-3); padding: 0.4rem max(0.75rem, env(safe-area-inset-left)); min-height: 56px; background: var(--oat); border-bottom: 4px solid var(--accent); }
+  .bar__back { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 0.6rem 0 0.3rem; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .bar__back :global(svg) { width: 20px; height: 20px; }
+  .bar__back:hover { background: var(--oat-deep); }
+  .bar__home { color: var(--ink-soft); font-size: 0.875rem; text-decoration: none; }
+  .bar__home:hover { text-decoration: underline; }
+  .bar__title { font-size: 1.15rem; margin-left: auto; margin-right: auto; padding-inline: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar__tools { display: flex; gap: 0.4rem; }
+  .bar .icon-btn { width: 42px; height: 42px; }
+  .frame { flex: 1; min-height: 0; background: #1f1c17; }
+  .frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .external { flex: 1; display: grid; place-content: center; justify-items: center; gap: var(--space-4); text-align: center; padding: var(--space-6); background: var(--oat); }
+  .external p { color: var(--ink-soft); max-width: 40ch; }
+  @media (max-width: 640px) {
+    .bar { gap: 0.3rem; min-height: 52px; }
+    .bar__back span, .bar__home { display: none; }
+    .bar__title { font-size: 1.02rem; }
+  }
+</style>

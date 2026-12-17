@@ -1,0 +1,14 @@
+---
+import GameCard from './GameCard.astro';
+import type { Game } from '../lib/catalog';
+interface Props { games: Game[]; id?: string; label?: string; from?: string; eagerFirst?: number }
+const { games, id, label, from = 'grid', eagerFirst = 0 } = Astro.props;
+---
+<ul class="game-grid" id={id} aria-label={label}>
+  {games.map((g, i) => <li data-slug={g.slug}><GameCard game={g} from={from} eager={i < eagerFirst} /></li>)}
+</ul>
+<style>
+  .game-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr)); }
+  .game-grid > li { display: grid; }
+  @media (max-width: 560px) { .game-grid { gap: 1rem; } }
+</style>

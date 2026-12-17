@@ -1,0 +1,175 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import Icon from '../../components/Icon.astro';
+import { games, related, url, abs, playUrl, categoryName, paceLabel, SITE, type Game } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+const { game: g } = Astro.props as { game: Game };
+const rel = related(g, 3);
+const launchHref = g.embed ? playUrl(g) : g.playUrl;
+const pageUrl = abs(`games/${g.slug}/`);
+const hero = g.screenshots[0]?.orientation === 'landscape' ? g.screenshots[0] : null;
+const extra = g.screenshots.filter((s) => s !== hero);
+const inputNames = { mouse: 'Mouse', touch: 'Touch', keyboard: 'Keyboard' } as const;
+const controls = (['mouse', 'touch', 'keyboard'] as const).filter((k) => (g.controls as Record<string, string>)[k]);
+const mobileText = g.mobile === 'tested' ? 'Tested on a phone-sized touch screen.' : g.mobile === 'desktop-only' ? 'Best on a computer with a keyboard and mouse.' : g.mobile === 'supported' ? 'Supports touch screens.' : null;
+const metaDesc = `${g.tagline} ${g.description}`.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: pageUrl, description: g.description,
+    image: g.thumbnail ? abs(g.thumbnail.lg.src) : undefined, genre: g.genre, gamePlatform: 'Web browser', applicationCategory: 'Game',
+    operatingSystem: 'Any', playMode: 'SinglePlayer', isAccessibleForFree: true, inLanguage: 'en',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: SITE.githubHandle, url: SITE.github },
+    sameAs: [g.playUrl, g.repoUrl], datePublished: g.dateAdded,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Games', item: abs('games/') },
+      { '@type': 'ListItem', position: 2, name: g.title, item: pageUrl },
+    ],
+  },
+];
+---
+<Layout title={`${g.title}: ${g.tagline.replace(/\.$/, '')}`} description={metaDesc} path={`games/${g.slug}/`}
+  image={`og/${g.slug}.jpg`} imageAlt={g.thumbnailAlt} ogType="website" jsonld={jsonld} nav="games">
+  <article class="game wrap" style={`--accent:${g.accent}`}>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('games/')}>All games</a><span aria-hidden="true">/</span><span aria-current="page">{g.title}</span></nav>
+
+    <div class="game__top">
+      <a class="stage" href={launchHref} data-launch={g.slug} data-from="detail-stage" aria-label={`Play ${g.title}`}>
+        {hero ? (
+          <img src={url(hero.lg.src)} srcset={`${url(hero.sm.src)} ${hero.sm.w}w, ${url(hero.lg.src)} ${hero.lg.w}w`} sizes="(max-width: 900px) 94vw, 720px"
+            width={hero.lg.w} height={hero.lg.h} alt={g.thumbnailAlt} fetchpriority="high" />
+        ) : g.thumbnail ? (
+          <img src={url(g.thumbnail.lg.src)} width={g.thumbnail.lg.w} height={g.thumbnail.lg.h} alt={g.thumbnailAlt} fetchpriority="high" />
+        ) : (
+          <div class="stage__placeholder"><span>{g.title}</span></div>
+        )}
+        <span class="stage__play" aria-hidden="true"><Icon name="play" /></span>
+      </a>
+
+      <div class="game__info">
+        <p class="game__genre">{g.genre}</p>
+        <h1>{g.title}</h1>
+        <p class="game__tagline">{g.tagline}</p>
+        <div class="game__actions">
+          <a class="btn btn-play" href={launchHref} data-launch={g.slug} data-from="detail"><Icon name="play" />Play now</a>
+          <button class="btn fav-btn" type="button" data-fav={g.slug} aria-pressed="false"><Icon name="heart" /><span class="fav-label">Save</span><span class="visually-hidden"> {g.title} to Favorites</span></button>
+          <button class="icon-btn" type="button" data-share={pageUrl} data-title={`${g.title} · ${SITE.name}`}><Icon name="share" /><span class="visually-hidden">Share or copy link</span></button>
+        </div>
+        <dl class="facts">
+          {controls.length > 0 && <div><dt>Play with</dt><dd class="inputs">{controls.map((k) => <span><Icon name={k} />{inputNames[k]}</span>)}</dd></div>}
+          {mobileText && <div><dt>Phones</dt><dd>{mobileText}</dd></div>}
+          {(g.sessionNote || paceLabel(g.pace)) && <div><dt>How long</dt><dd>{g.sessionNote ?? paceLabel(g.pace)}</dd></div>}
+          <div><dt>Categories</dt><dd class="cats">{g.categories.map((c) => <a href={url(`games/?category=${c}`)}>{categoryName(c)}</a>)}</dd></div>
+        </dl>
+        <p class="game__original">
+          {g.embed ? 'Plays here in the arcade. ' : 'Opens on its own page. '}
+          <a href={g.playUrl} data-launch={g.slug} data-from="original">Open the original page<Icon name="external" /></a>
+        </p>
+      </div>
+    </div>
+
+    <div class="game__body">
+      <section class="prose" aria-labelledby="about-h">
+        <h2 id="about-h">About the game</h2>
+        <p>{g.description}</p>
+        {g.howToPlay.length > 0 && (
+          <>
+            <h2>How to play</h2>
+            <ol>{g.howToPlay.map((s) => <li>{s}</li>)}</ol>
+          </>
+        )}
+        {g.features.length > 0 && (
+          <>
+            <h2>Good to know</h2>
+            <ul>{g.features.map((s) => <li>{s}</li>)}</ul>
+          </>
+        )}
+      </section>
+      {controls.length > 0 && (
+        <aside class="controls" aria-labelledby="controls-h">
+          <h2 id="controls-h">Controls</h2>
+          <dl>
+            {controls.map((k) => (<div><dt><Icon name={k} />{inputNames[k]}</dt><dd>{(g.controls as Record<string, string>)[k]}</dd></div>))}
+          </dl>
+          <p class="small"><a href={g.repoUrl}><Icon name="code" />Source code on GitHub</a></p>
+        </aside>
+      )}
+    </div>
+
+    {extra.length > 0 && (
+      <section class="shots" aria-labelledby="shots-h">
+        <h2 id="shots-h">Screenshots</h2>
+        <ul>
+          {extra.map((s, i) => (
+            <li class={s.orientation}>
+              <a href={url(s.lg.src)}><img src={url(s.sm.src)} width={s.sm.w} height={s.sm.h} loading="lazy" alt={`${g.title} ${s.orientation === 'portrait' ? 'on a phone' : 'gameplay'}, screenshot ${i + 2}`} /></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+
+  {rel.length > 0 && (
+    <section class="section wrap" aria-labelledby="rel-h">
+      <div class="section-head"><div><h2 id="rel-h">If you like {g.title}</h2><p>Games with a similar feel.</p></div></div>
+      <GameGrid games={rel} from="related" />
+    </section>
+  )}
+</Layout>
+
+<style>
+  .crumbs { display: flex; gap: 0.5rem; padding-block: var(--space-5) var(--space-4); font-size: 0.9375rem; color: var(--ink-soft); }
+  .game__top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .stage { position: relative; display: block; border-radius: var(--radius-ticket); background: var(--accent); padding: 10px; box-shadow: var(--shadow-ticket); }
+  .stage img, .stage__placeholder { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; }
+  .stage__placeholder { display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 40%, var(--paper)); font: 700 2rem var(--font-display); }
+  .stage__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--pumpkin); color: #2a1606; box-shadow: 0 8px 22px -6px rgb(0 0 0 / 0.45); transition: transform 0.15s; }
+  .stage__play :global(svg) { width: 34px; height: 34px; margin-left: 4px; }
+  .stage:hover .stage__play { transform: scale(1.06); }
+  .game__genre { color: var(--ink-soft); font-weight: 600; }
+  .game__info h1 { margin-top: 0.2rem; font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem); }
+  .game__tagline { margin-top: var(--space-2); font-size: var(--step-1); color: var(--ink-soft); }
+  .game__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); align-items: center; }
+  .facts { margin: var(--space-5) 0 0; display: grid; gap: 0; border-top: 1.5px dashed var(--line); }
+  .facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-3); padding-block: 0.6rem; border-bottom: 1.5px dashed var(--line); }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: 0; color: var(--ink-soft); }
+  .inputs { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+  .inputs span, .controls dt { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .inputs :global(svg), .controls dt :global(svg) { width: 18px; height: 18px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+  .game__original { margin-top: var(--space-4); font-size: 0.9375rem; color: var(--ink-soft); }
+  .game__original a { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .game__original :global(svg), .small :global(svg) { width: 16px; height: 16px; }
+  .game__body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-7); }
+  .prose { max-width: 66ch; }
+  .prose h2, .controls h2 { font-size: var(--step-2); margin-bottom: var(--space-3); }
+  .prose h2:not(:first-child) { margin-top: var(--space-6); }
+  .prose p { font-size: 1.0625rem; line-height: 1.65; }
+  .prose ol, .prose ul { padding-left: 1.3rem; display: grid; gap: 0.5rem; margin: 0; line-height: 1.55; }
+  .prose li::marker { color: var(--moss); font-weight: 700; }
+  .controls { align-self: start; background: var(--paper); border-radius: var(--radius-ticket); box-shadow: var(--shadow-ticket); padding: var(--space-5); }
+  .controls dl { margin: 0; display: grid; gap: var(--space-3); }
+  .controls dt { font-weight: 700; }
+  .controls dd { margin: 0.15rem 0 0; color: var(--ink-soft); }
+  .small { margin-top: var(--space-4); font-size: 0.9375rem; }
+  .small a { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .shots { margin-top: var(--space-7); }
+  .shots h2 { font-size: var(--step-2); margin-bottom: var(--space-4); }
+  .shots ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-4); align-items: flex-start; overflow-x: auto; padding-bottom: 6px; }
+  .shots li.landscape { flex: 0 0 min(520px, 82vw); }
+  .shots li.portrait { flex: 0 0 min(190px, 40vw); }
+  .shots a { display: block; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-ticket); border: 5px solid var(--paper); }
+  @media (max-width: 900px) {
+    .game__top, .game__body { grid-template-columns: 1fr; }
+    .game__top { gap: var(--space-5); }
+  }
+  @media (max-width: 480px) { .facts > div { grid-template-columns: 6.2rem 1fr; } .stage__play { width: 62px; height: 62px; } }
+</style>

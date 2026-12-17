@@ -1,0 +1,1651 @@
+{
+  "autumn-pantry": {
+    "url": "https://seojinseojin.github.io/autumn-pantry/",
+    "at": "2026-12-17T08:18:09.576Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "pointer drags placed food on the tray",
+            "pass": true,
+            "detail": "cells=5"
+          },
+          {
+            "name": "greedy moves collected food",
+            "pass": true,
+            "detail": "collected=22"
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-start.png",
+          "desktop-02-drag.png",
+          "desktop-03-collect.png",
+          "desktop-04-midgame.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "pointer drags placed food on the tray",
+            "pass": true,
+            "detail": "cells=3"
+          },
+          {
+            "name": "greedy moves collected food",
+            "pass": true,
+            "detail": "collected=22"
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-start.png",
+          "mobile-02-drag.png",
+          "mobile-03-collect.png",
+          "mobile-04-midgame.png"
+        ]
+      }
+    ]
+  },
+  "duck-traffic": {
+    "url": "https://seojinseojin.github.io/duck-traffic/",
+    "at": "2026-12-17T08:18:36.305Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "puzzle loaded",
+            "pass": true,
+            "detail": "L1 families 4 optimal 14 budget 19 source generated"
+          },
+          {
+            "name": "tap selects a family and shows its legal directions",
+            "pass": true,
+            "detail": "selected 0"
+          },
+          {
+            "name": "arrow key moves the mother and ducklings follow",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Undo restores the exact start",
+            "pass": true,
+            "detail": "undoLeft 2"
+          },
+          {
+            "name": "swipe from a mother steers her",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "U undoes",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "reversing is refused",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "replayed 14 optimal moves through taps",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "all families home → win",
+            "pass": true,
+            "detail": "rescued 4/4"
+          },
+          {
+            "name": "optimal run earns 3 stars and a score",
+            "pass": true,
+            "detail": "score 500"
+          },
+          {
+            "name": "result card shows the score",
+            "pass": true,
+            "detail": "card 500"
+          },
+          {
+            "name": "best score stored",
+            "pass": true,
+            "detail": "best 500"
+          },
+          {
+            "name": "Next loads puzzle 2",
+            "pass": true,
+            "detail": "families 4 optimal 14"
+          },
+          {
+            "name": "puzzle lost (budget or jam)",
+            "pass": true,
+            "detail": "loss budget after 19/19"
+          },
+          {
+            "name": "Retry restarts the same puzzle",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Restart button resets",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-board.png",
+          "desktop-03-selected.png",
+          "desktop-04b-splash.png",
+          "desktop-04-midgame.png",
+          "desktop-05-win.png",
+          "desktop-06-puzzle2.png",
+          "desktop-07-lost.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "puzzle loaded",
+            "pass": true,
+            "detail": "L1 families 4 optimal 14 budget 19 source generated"
+          },
+          {
+            "name": "tap selects a family and shows its legal directions",
+            "pass": true,
+            "detail": "selected 0"
+          },
+          {
+            "name": "tap arrow moves the mother and ducklings follow",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Undo restores the exact start",
+            "pass": true,
+            "detail": "undoLeft 2"
+          },
+          {
+            "name": "reversing is refused",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "replayed 14 optimal moves through taps",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "all families home → win",
+            "pass": true,
+            "detail": "rescued 4/4"
+          },
+          {
+            "name": "optimal run earns 3 stars and a score",
+            "pass": true,
+            "detail": "score 500"
+          },
+          {
+            "name": "result card shows the score",
+            "pass": true,
+            "detail": "card 500"
+          },
+          {
+            "name": "best score stored",
+            "pass": true,
+            "detail": "best 500"
+          },
+          {
+            "name": "Next loads puzzle 2",
+            "pass": true,
+            "detail": "families 4 optimal 14"
+          },
+          {
+            "name": "puzzle lost (budget or jam)",
+            "pass": true,
+            "detail": "loss budget after 19/19"
+          },
+          {
+            "name": "Retry restarts the same puzzle",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Restart button resets",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-board.png",
+          "mobile-03-selected.png",
+          "mobile-04b-splash.png",
+          "mobile-04-midgame.png",
+          "mobile-05-win.png",
+          "mobile-06-puzzle2.png",
+          "mobile-07-lost.png"
+        ]
+      }
+    ]
+  },
+  "hamster-tower": {
+    "url": "https://seojinseojin.github.io/hamster-tower/",
+    "at": "2026-12-17T08:19:15.604Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "round starts empty",
+            "pass": true,
+            "detail": "next=crate,books"
+          },
+          {
+            "name": "drag-release drops item 1",
+            "pass": true,
+            "detail": "aimX=-75 target=-75"
+          },
+          {
+            "name": "drag-release drops item 2",
+            "pass": true,
+            "detail": "aimX=40 target=40"
+          },
+          {
+            "name": "drag-release drops item 3",
+            "pass": true,
+            "detail": "aimX=-60 target=-60"
+          },
+          {
+            "name": "drag-release drops item 4",
+            "pass": true,
+            "detail": "aimX=50 target=50"
+          },
+          {
+            "name": "drag-release drops item 5",
+            "pass": true,
+            "detail": "aimX=-10 target=-10"
+          },
+          {
+            "name": "Turn button rotates the hovering item 45°",
+            "pass": true,
+            "detail": "angle=0.785"
+          },
+          {
+            "name": "right-click rotates",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Q rotates back",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Drop button drops the rotated item",
+            "pass": true,
+            "detail": "items=6"
+          },
+          {
+            "name": "settled score counts retained items + height",
+            "pass": true,
+            "detail": "score=191 retained=6 height=131 losses=0"
+          },
+          {
+            "name": "HUD shows the score",
+            "pass": true,
+            "detail": "hud=191"
+          },
+          {
+            "name": "three losses end the round after the final settle",
+            "pass": true,
+            "detail": "losses=3 final={\"retained\":6,\"height\":131,\"score\":191}"
+          },
+          {
+            "name": "final score only counts retained items",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "result card shows final score + best saved",
+            "pass": true,
+            "detail": "shown=191 best=191"
+          },
+          {
+            "name": "Retry resets the world",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "careful real-input stacking keeps items and builds height",
+            "pass": true,
+            "detail": "score=342 retained=14 height=202 losses=0"
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-falling.png",
+          "desktop-03-aim-rotated.png",
+          "desktop-04-stack.png",
+          "desktop-05-tumble.png",
+          "desktop-06-result.png",
+          "desktop-07-retry.png",
+          "desktop-08-tall-stack.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "round starts empty",
+            "pass": true,
+            "detail": "next=crate,books"
+          },
+          {
+            "name": "drag-release drops item 1",
+            "pass": true,
+            "detail": "aimX=-75 target=-75"
+          },
+          {
+            "name": "drag-release drops item 2",
+            "pass": true,
+            "detail": "aimX=40 target=40"
+          },
+          {
+            "name": "drag-release drops item 3",
+            "pass": true,
+            "detail": "aimX=-60 target=-60"
+          },
+          {
+            "name": "drag-release drops item 4",
+            "pass": true,
+            "detail": "aimX=50 target=50"
+          },
+          {
+            "name": "drag-release drops item 5",
+            "pass": true,
+            "detail": "aimX=-10 target=-10"
+          },
+          {
+            "name": "Turn button rotates the hovering item 45°",
+            "pass": true,
+            "detail": "angle=0.785"
+          },
+          {
+            "name": "Drop button drops the rotated item",
+            "pass": true,
+            "detail": "items=6"
+          },
+          {
+            "name": "settled score counts retained items + height",
+            "pass": true,
+            "detail": "score=189 retained=6 height=129 losses=0"
+          },
+          {
+            "name": "HUD shows the score",
+            "pass": true,
+            "detail": "hud=189"
+          },
+          {
+            "name": "three losses end the round after the final settle",
+            "pass": true,
+            "detail": "losses=3 final={\"retained\":6,\"height\":129,\"score\":189}"
+          },
+          {
+            "name": "final score only counts retained items",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "result card shows final score + best saved",
+            "pass": true,
+            "detail": "shown=189 best=189"
+          },
+          {
+            "name": "Retry resets the world",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "careful real-input stacking keeps items and builds height",
+            "pass": true,
+            "detail": "score=293 retained=13 height=163 losses=1"
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-falling.png",
+          "mobile-03-aim-rotated.png",
+          "mobile-04-stack.png",
+          "mobile-05-tumble.png",
+          "mobile-06-result.png",
+          "mobile-07-retry.png",
+          "mobile-08-tall-stack.png"
+        ]
+      }
+    ]
+  },
+  "sushi-otter": {
+    "url": "https://seojinseojin.github.io/sushi-otter/",
+    "at": "2026-12-17T08:20:31.498Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "round starts at turn 0 with 4 otters",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "arrow key turns the belt",
+            "pass": true,
+            "detail": "turns=1"
+          },
+          {
+            "name": "otters ate and the score rose",
+            "pass": true,
+            "detail": "score=1750 served=14 missed=3"
+          },
+          {
+            "name": "several otters served with careful play",
+            "pass": true,
+            "detail": "served=14 missed=3"
+          },
+          {
+            "name": "the belt on screen never needed repairing",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "the round ends when 10 otters have left hungry",
+            "pass": true,
+            "detail": "missed=10 turns=54"
+          },
+          {
+            "name": "result card shows the final score",
+            "pass": true,
+            "detail": "2520 vs 2520"
+          },
+          {
+            "name": "best stored locally",
+            "pass": true,
+            "detail": "best=2520"
+          },
+          {
+            "name": "same round restarts from the same seed",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "counter-clockwise turns are counted",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart starts a fresh round",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-start.png",
+          "desktop-03-midround.png",
+          "desktop-04-later.png",
+          "desktop-04b-hungry.png",
+          "desktop-05-result.png",
+          "desktop-06-help.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "round starts at turn 0 with 4 otters",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "swipe turns the belt",
+            "pass": true,
+            "detail": "turns=1"
+          },
+          {
+            "name": "otters ate and the score rose",
+            "pass": true,
+            "detail": "score=1750 served=14 missed=3"
+          },
+          {
+            "name": "several otters served with careful play",
+            "pass": true,
+            "detail": "served=14 missed=3"
+          },
+          {
+            "name": "the belt on screen never needed repairing",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "the round ends when 10 otters have left hungry",
+            "pass": true,
+            "detail": "missed=10 turns=54"
+          },
+          {
+            "name": "result card shows the final score",
+            "pass": true,
+            "detail": "2520 vs 2520"
+          },
+          {
+            "name": "best stored locally",
+            "pass": true,
+            "detail": "best=2520"
+          },
+          {
+            "name": "same round restarts from the same seed",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "counter-clockwise turns are counted",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart starts a fresh round",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-start.png",
+          "mobile-03-midround.png",
+          "mobile-04-later.png",
+          "mobile-04b-hungry.png",
+          "mobile-05-result.png",
+          "mobile-06-help.png"
+        ]
+      }
+    ]
+  },
+  "paw-prints": {
+    "url": "https://seojinseojin.github.io/paw-prints/",
+    "at": "2026-12-17T08:23:36.342Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "starts in play with only start prints",
+            "pass": true,
+            "detail": "level=3 5x5 animals=4 id=g103927-5x5-4-1"
+          },
+          {
+            "name": "drag draws prints cell by cell",
+            "pass": true,
+            "detail": "path=10,5,0,1 cov=29%"
+          },
+          {
+            "name": "dragging back over prints backtracks",
+            "pass": true,
+            "detail": "len=3"
+          },
+          {
+            "name": "Undo removes exactly one print",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "trail extended to just before home",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "found a crossing setup",
+            "pass": true,
+            "detail": "{\"j\":3,\"k\":3,\"c\":5}"
+          },
+          {
+            "name": "crossing another trail is rejected",
+            "pass": true,
+            "detail": "animal 3 → cell 5: prints"
+          },
+          {
+            "name": "Clear all resets every trail",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "tapping adjacent cells steps the active animal",
+            "pass": true,
+            "detail": "path=19,24,23"
+          },
+          {
+            "name": "picker selects an animal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Clear trail resets that animal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Hint reveals one next cell (no auto-solve)",
+            "pass": true,
+            "detail": "{\"kind\":\"next\",\"animal\":1,\"cell\":24}"
+          },
+          {
+            "name": "animal 0 reaches home",
+            "pass": true,
+            "detail": "len=9"
+          },
+          {
+            "name": "animal 1 reaches home",
+            "pass": true,
+            "detail": "len=5"
+          },
+          {
+            "name": "animal 2 reaches home",
+            "pass": true,
+            "detail": "len=5"
+          },
+          {
+            "name": "animal 3 reaches home",
+            "pass": true,
+            "detail": "len=5"
+          },
+          {
+            "name": "perfect win: 100% snow, 3 stars",
+            "pass": true,
+            "detail": "cov=24/24"
+          },
+          {
+            "name": "best coverage stored locally",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "result card shows coverage",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Next trail loads the next level fresh",
+            "pass": true,
+            "detail": "id=g104936-6x6-3-2"
+          },
+          {
+            "name": "non-perfect win scores < 3 stars",
+            "pass": true,
+            "detail": "cov=94% stars=2"
+          },
+          {
+            "name": "Keep printing returns to the board with trails intact",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Undo after a win sends the animal back out",
+            "pass": true,
+            "detail": "animal 2"
+          },
+          {
+            "name": "Clear all after a win restarts the level",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "number key selects an animal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "arrow key steps the active animal",
+            "pass": true,
+            "detail": "ArrowUp"
+          },
+          {
+            "name": "Z undoes the step",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-drawing.png",
+          "desktop-03-blocked.png",
+          "desktop-04-hint.png",
+          "desktop-05-walk-home.png",
+          "desktop-06-result.png",
+          "desktop-07-next.png",
+          "desktop-08-partial-result.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "starts in play with only start prints",
+            "pass": true,
+            "detail": "level=3 5x5 animals=4 id=g103927-5x5-4-1"
+          },
+          {
+            "name": "drag draws prints cell by cell",
+            "pass": true,
+            "detail": "path=10,5,0,1 cov=29%"
+          },
+          {
+            "name": "dragging back over prints backtracks",
+            "pass": true,
+            "detail": "len=3"
+          },
+          {
+            "name": "Undo removes exactly one print",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "trail extended to just before home",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "found a crossing setup",
+            "pass": true,
+            "detail": "{\"j\":3,\"k\":3,\"c\":5}"
+          },
+          {
+            "name": "crossing another trail is rejected",
+            "pass": true,
+            "detail": "animal 3 → cell 5: prints"
+          },
+          {
+            "name": "Clear all resets every trail",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "tapping adjacent cells steps the active animal",
+            "pass": true,
+            "detail": "path=19,24,23"
+          },
+          {
+            "name": "picker selects an animal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Clear trail resets that animal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Hint reveals one next cell (no auto-solve)",
+            "pass": true,
+            "detail": "{\"kind\":\"next\",\"animal\":1,\"cell\":24}"
+          },
+          {
+            "name": "animal 0 reaches home",
+            "pass": true,
+            "detail": "len=9"
+          },
+          {
+            "name": "animal 1 reaches home",
+            "pass": true,
+            "detail": "len=5"
+          },
+          {
+            "name": "animal 2 reaches home",
+            "pass": true,
+            "detail": "len=5"
+          },
+          {
+            "name": "animal 3 reaches home",
+            "pass": true,
+            "detail": "len=5"
+          },
+          {
+            "name": "perfect win: 100% snow, 3 stars",
+            "pass": true,
+            "detail": "cov=24/24"
+          },
+          {
+            "name": "best coverage stored locally",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "result card shows coverage",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Next trail loads the next level fresh",
+            "pass": true,
+            "detail": "id=g104936-6x6-3-2"
+          },
+          {
+            "name": "non-perfect win scores < 3 stars",
+            "pass": true,
+            "detail": "cov=94% stars=2"
+          },
+          {
+            "name": "Keep printing returns to the board with trails intact",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Undo after a win sends the animal back out",
+            "pass": true,
+            "detail": "animal 2"
+          },
+          {
+            "name": "Clear all after a win restarts the level",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-drawing.png",
+          "mobile-03-blocked.png",
+          "mobile-04-hint.png",
+          "mobile-05-walk-home.png",
+          "mobile-06-result.png",
+          "mobile-07-next.png",
+          "mobile-08-partial-result.png"
+        ]
+      }
+    ]
+  },
+  "beaver-river": {
+    "url": "https://seojinseojin.github.io/beaver-river/",
+    "at": "2026-12-17T08:24:20.231Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "river starts at turn 0 with logs afloat and a two-item preview",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "click on junction 1 flips its gate",
+            "pass": true,
+            "detail": "0→1"
+          },
+          {
+            "name": "click on junction 2 flips its gate",
+            "pass": true,
+            "detail": "0→1"
+          },
+          {
+            "name": "click on junction 3 flips its gate",
+            "pass": true,
+            "detail": "0→1"
+          },
+          {
+            "name": "tapping open grass leaves the gates alone",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Space moves the river one step",
+            "pass": true,
+            "detail": "turn=1"
+          },
+          {
+            "name": "deliberate routing clears pens and scores",
+            "pass": true,
+            "detail": "clears=3 score=350 turn=18"
+          },
+          {
+            "name": "logs never overlap or vanish from the view",
+            "pass": true,
+            "detail": "meshes=6"
+          },
+          {
+            "name": "neglecting the gates ends the game (overflow or jam)",
+            "pass": true,
+            "detail": "reason=overflow turn=29"
+          },
+          {
+            "name": "Advance is disabled after game over",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "result card shows the final score",
+            "pass": true,
+            "detail": "365 vs 365"
+          },
+          {
+            "name": "best score stored locally",
+            "pass": true,
+            "detail": "best=365"
+          },
+          {
+            "name": "retry restarts the same river",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "the retried river plays",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart starts a fresh river",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-start.png",
+          "desktop-03-gates-switched.png",
+          "desktop-04-first-clear.png",
+          "desktop-05-midgame.png",
+          "desktop-06-inlet-danger.png",
+          "desktop-07-result.png",
+          "desktop-08-help.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "river starts at turn 0 with logs afloat and a two-item preview",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "tap on junction 1 flips its gate",
+            "pass": true,
+            "detail": "0→1"
+          },
+          {
+            "name": "tap on junction 2 flips its gate",
+            "pass": true,
+            "detail": "0→1"
+          },
+          {
+            "name": "tap on junction 3 flips its gate",
+            "pass": true,
+            "detail": "0→1"
+          },
+          {
+            "name": "tapping open grass leaves the gates alone",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Advance button moves the river one step",
+            "pass": true,
+            "detail": "turn=1"
+          },
+          {
+            "name": "deliberate routing clears pens and scores",
+            "pass": true,
+            "detail": "clears=3 score=350 turn=18"
+          },
+          {
+            "name": "logs never overlap or vanish from the view",
+            "pass": true,
+            "detail": "meshes=6"
+          },
+          {
+            "name": "neglecting the gates ends the game (overflow or jam)",
+            "pass": true,
+            "detail": "reason=overflow turn=29"
+          },
+          {
+            "name": "Advance is disabled after game over",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "result card shows the final score",
+            "pass": true,
+            "detail": "365 vs 365"
+          },
+          {
+            "name": "best score stored locally",
+            "pass": true,
+            "detail": "best=365"
+          },
+          {
+            "name": "retry restarts the same river",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "the retried river plays",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart starts a fresh river",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-start.png",
+          "mobile-03-gates-switched.png",
+          "mobile-04-first-clear.png",
+          "mobile-05-midgame.png",
+          "mobile-06-inlet-danger.png",
+          "mobile-07-result.png",
+          "mobile-08-help.png"
+        ]
+      }
+    ]
+  },
+  "cat-in-a-box": {
+    "url": "https://seojinseojin.github.io/cat-in-a-box/",
+    "at": "2026-12-17T08:25:18.926Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "starts at score 0 with a 4x4 box",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "legal moves exist at start",
+            "pass": true,
+            "detail": "136"
+          },
+          {
+            "name": "move 1 scored",
+            "pass": true,
+            "detail": "0 -> 40"
+          },
+          {
+            "name": "move 2 scored",
+            "pass": true,
+            "detail": "40 -> 80"
+          },
+          {
+            "name": "move 3 scored",
+            "pass": true,
+            "detail": "80 -> 120"
+          },
+          {
+            "name": "move 4 scored",
+            "pass": true,
+            "detail": "120 -> 320"
+          },
+          {
+            "name": "first box shipped and a 5x4 box arrived",
+            "pass": true,
+            "detail": "{\"d\":1,\"w\":5,\"h\":4}"
+          },
+          {
+            "name": "careless play ends the round",
+            "pass": true,
+            "detail": "after 16 careless moves, score 1000"
+          },
+          {
+            "name": "best score stored locally",
+            "pass": true,
+            "detail": "best=1000"
+          },
+          {
+            "name": "retry restarts the same seed at zero",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart button starts a new game",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-preview.png",
+          "desktop-03-packing.png",
+          "desktop-04-second-box.png",
+          "desktop-05-careless.png",
+          "desktop-06-result.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "starts at score 0 with a 4x4 box",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "legal moves exist at start",
+            "pass": true,
+            "detail": "136"
+          },
+          {
+            "name": "move 1 scored",
+            "pass": true,
+            "detail": "0 -> 40"
+          },
+          {
+            "name": "move 2 scored",
+            "pass": true,
+            "detail": "40 -> 80"
+          },
+          {
+            "name": "move 3 scored",
+            "pass": true,
+            "detail": "80 -> 120"
+          },
+          {
+            "name": "move 4 scored",
+            "pass": true,
+            "detail": "120 -> 320"
+          },
+          {
+            "name": "first box shipped and a 5x4 box arrived",
+            "pass": true,
+            "detail": "{\"d\":1,\"w\":5,\"h\":4}"
+          },
+          {
+            "name": "careless play ends the round",
+            "pass": true,
+            "detail": "after 16 careless moves, score 1000"
+          },
+          {
+            "name": "best score stored locally",
+            "pass": true,
+            "detail": "best=1000"
+          },
+          {
+            "name": "retry restarts the same seed at zero",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart button starts a new game",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-03-packing.png",
+          "mobile-04-second-box.png",
+          "mobile-05-careless.png",
+          "mobile-06-result.png"
+        ]
+      }
+    ]
+  },
+  "frog-feast": {
+    "url": "https://seojinseojin.github.io/frog-feast/",
+    "at": "2026-12-17T08:26:01.817Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "starts in setup with full budget",
+            "pass": true,
+            "detail": "budget=6 frogs=4 bugs=12"
+          },
+          {
+            "name": "puzzle validated: optimum beats naive",
+            "pass": true,
+            "detail": "max=9 naive=1"
+          },
+          {
+            "name": "tap selects a frog",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "second tap rotates clockwise",
+            "pass": true,
+            "detail": "dir 0→1"
+          },
+          {
+            "name": "Left button rotates counter-clockwise",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "undo restores the move budget",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "launcher selected with no moves spent",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "naive launch ends with a result card",
+            "pass": true,
+            "detail": "eaten=1/9 stars=1 score=28"
+          },
+          {
+            "name": "Retry resets the same puzzle",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "witness moves applied via taps",
+            "pass": true,
+            "detail": "used=6 budget=6"
+          },
+          {
+            "name": "full chain eats the optimum",
+            "pass": true,
+            "detail": "eaten=9 chain=4 score=105"
+          },
+          {
+            "name": "score recorded as local best",
+            "pass": true,
+            "detail": "best=105"
+          },
+          {
+            "name": "result card shows bugs and seed",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Next puzzle loads a new seed",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-selected.png",
+          "desktop-03-naive-result.png",
+          "desktop-04-setup-ready.png",
+          "desktop-05-chain.png",
+          "desktop-06-perfect-result.png",
+          "desktop-07-next.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "starts in setup with full budget",
+            "pass": true,
+            "detail": "budget=6 frogs=4 bugs=12"
+          },
+          {
+            "name": "puzzle validated: optimum beats naive",
+            "pass": true,
+            "detail": "max=9 naive=1"
+          },
+          {
+            "name": "tap selects a frog",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "second tap rotates clockwise",
+            "pass": true,
+            "detail": "dir 0→1"
+          },
+          {
+            "name": "Left button rotates counter-clockwise",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "undo restores the move budget",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "launcher selected with no moves spent",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "naive launch ends with a result card",
+            "pass": true,
+            "detail": "eaten=1/9 stars=1 score=28"
+          },
+          {
+            "name": "Retry resets the same puzzle",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "witness moves applied via taps",
+            "pass": true,
+            "detail": "used=6 budget=6"
+          },
+          {
+            "name": "full chain eats the optimum",
+            "pass": true,
+            "detail": "eaten=9 chain=4 score=105"
+          },
+          {
+            "name": "score recorded as local best",
+            "pass": true,
+            "detail": "best=105"
+          },
+          {
+            "name": "result card shows bugs and seed",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Next puzzle loads a new seed",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-selected.png",
+          "mobile-03-naive-result.png",
+          "mobile-04-setup-ready.png",
+          "mobile-05-chain.png",
+          "mobile-06-perfect-result.png",
+          "mobile-07-next.png"
+        ]
+      }
+    ]
+  },
+  "honeycomb": {
+    "url": "https://seojinseojin.github.io/honeycomb/",
+    "at": "2026-12-17T08:31:17.053Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "day starts with an empty hive and a 3-pollen preview",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "keyboard drop works",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "recipes were brewed and scored",
+            "pass": true,
+            "detail": "recipes=8 score=240"
+          },
+          {
+            "name": "careful play is still going after 30 drops",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "a full hive ends the day",
+            "pass": true,
+            "detail": "reason=full used=88"
+          },
+          {
+            "name": "result shows the score",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "best stored locally",
+            "pass": true,
+            "detail": "best=510"
+          },
+          {
+            "name": "same pollen restarts the seed",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "a full column refuses a drop",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart resets the day",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-start.png",
+          "desktop-03-building.png",
+          "desktop-04-midday.png",
+          "desktop-04b-wax.png",
+          "desktop-05-result.png",
+          "desktop-06-column.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "day starts with an empty hive and a 3-pollen preview",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "first tap only aims",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "recipes were brewed and scored",
+            "pass": true,
+            "detail": "recipes=8 score=240"
+          },
+          {
+            "name": "careful play is still going after 30 drops",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "a full hive ends the day",
+            "pass": true,
+            "detail": "reason=full used=91"
+          },
+          {
+            "name": "result shows the score",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "best stored locally",
+            "pass": true,
+            "detail": "best=540"
+          },
+          {
+            "name": "same pollen restarts the seed",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "a full column refuses a drop",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart resets the day",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-start.png",
+          "mobile-03-building.png",
+          "mobile-04-midday.png",
+          "mobile-04b-wax.png",
+          "mobile-05-result.png",
+          "mobile-06-column.png"
+        ]
+      }
+    ]
+  },
+  "mochi-mountain": {
+    "url": "https://seojinseojin.github.io/mochi-mountain/",
+    "at": "2026-12-17T08:27:52.421Z",
+    "runs": [
+      {
+        "viewport": "desktop",
+        "checks": [
+          {
+            "name": "day starts with an empty tray and 70 mochi",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "keyboard aims and drops",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "same-flavour batches cleared and scored",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "a full day ends by itself when every mochi is served",
+            "pass": true,
+            "detail": "reason=overflow left=29"
+          },
+          {
+            "name": "result shows the score",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "best stored locally",
+            "pass": true,
+            "detail": "best=230"
+          },
+          {
+            "name": "same mochi restarts the seed with an empty tray",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "messy play spills over and ends the day after the warning",
+            "pass": true,
+            "detail": "reason=overflow danger=true drops=37 attempt=1"
+          },
+          {
+            "name": "new batch starts fresh",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart resets the tray",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "desktop-01-intro.png",
+          "desktop-02-start.png",
+          "desktop-03-pile.png",
+          "desktop-04-scoring.png",
+          "desktop-05-day-done.png",
+          "desktop-06-danger.png",
+          "desktop-07-overflow.png"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "checks": [
+          {
+            "name": "day starts with an empty tray and 70 mochi",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "same-flavour batches cleared and scored",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "a full day ends by itself when every mochi is served",
+            "pass": true,
+            "detail": "reason=overflow left=13"
+          },
+          {
+            "name": "result shows the score",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "best stored locally",
+            "pass": true,
+            "detail": "best=500"
+          },
+          {
+            "name": "same mochi restarts the seed with an empty tray",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "messy play spills over and ends the day after the warning",
+            "pass": true,
+            "detail": "reason=overflow danger=true drops=46 attempt=2"
+          },
+          {
+            "name": "new batch starts fresh",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "restart resets the tray",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "errors": [],
+        "shots": [
+          "mobile-01-intro.png",
+          "mobile-02-start.png",
+          "mobile-03-pile.png",
+          "mobile-04-scoring.png",
+          "mobile-05-day-done.png",
+          "mobile-06-danger.png",
+          "mobile-07-overflow.png"
+        ]
+      }
+    ]
+  }
+}

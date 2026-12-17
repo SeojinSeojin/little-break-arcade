@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import MiniShelf from '../../components/MiniShelf.astro';
+import Icon from '../../components/Icon.astro';
+import { games, url } from '../../lib/catalog';
+---
+<Layout title="Your favorites" description="Games you saved in Little Break Arcade, kept in this browser only." path="favorites/" nav="favorites" noindex>
+  <div class="wrap page-head">
+    <h1>Your favorites</h1>
+    <p>Tap the heart on any game to keep it here. Favorites stay in this browser, so there's no account to make.</p>
+  </div>
+  <div class="wrap">
+    <div class="fav-list" data-fav-list>
+      <GameGrid games={games} id="fav-grid" label="Favorite games" from="favorites" />
+    </div>
+    <div class="empty" data-fav-empty>
+      <h2>No favorites yet</h2>
+      <p>Save a game with the heart button and it will wait for you here.</p>
+      <div class="empty__actions">
+        <a class="btn btn-moss" href={url('games/')}>Browse all games</a>
+        <button class="btn" type="button" data-surprise><Icon name="dice" />Surprise me</button>
+      </div>
+    </div>
+  </div>
+  <MiniShelf id="recent" title="Recently played" clearable />
+</Layout>
+<script>
+  import { renderFavoritesInto } from '../../scripts/shelves';
+  const grid = document.getElementById('fav-grid')!;
+  const empty = document.querySelector<HTMLElement>('[data-fav-empty]')!;
+  const wrap = document.querySelector<HTMLElement>('[data-fav-list]')!;
+  function render() { const n = renderFavoritesInto(grid); empty.hidden = n > 0; wrap.hidden = n === 0; }
+  render();
+  window.addEventListener('lba:store', render);
+</script>
+<style>
+  .page-head { padding-block: var(--space-6) var(--space-5); }
+  .page-head p { margin-top: var(--space-2); color: var(--ink-soft); font-size: var(--step-1); max-width: 60ch; }
+  .fav-list :global(li[hidden]) { display: none !important; }
+  .empty { padding: var(--space-6); background: var(--paper); border-radius: var(--radius-ticket); box-shadow: var(--shadow-ticket); }
+  .empty h2 { font-size: var(--step-2); }
+  .empty p { margin-top: var(--space-2); color: var(--ink-soft); }
+  .empty__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+</style>

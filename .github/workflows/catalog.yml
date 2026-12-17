@@ -1,0 +1,60 @@
+# Weekly: discover new games, verify every deployment, and propose changes as a pull request.
+# Nothing is published until a person merges the PR (merging to main redeploys the site).
+# Uses only the built-in GITHUB_TOKEN (public repository data); no stored credentials.
+name: Catalog sync and link check
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Discover and verify games
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:games
+      - name: Build and check every link
+        id: links
+        continue-on-error: true
+        run: |
+          npm run build
+          npm run check:links 2>&1 | tee link-report.txt
+      - name: Open a pull request when the catalog changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- catalog src/data; then echo "Catalog unchanged."; exit 0; fi
+          branch="catalog-sync/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add catalog src/data
+          git commit -m "Catalog sync $(date -u +%Y-%m-%d)"
+          git push --force -u origin "$branch"
+          { cat catalog/sync-report.md; echo; echo "New games need screenshots before merging: run \`npm run capture -- <slug> && npm run images && npm run og\` locally (see ADD_NEW_GAME.md)."; } > pr-body.md
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --head "$branch" --title "Catalog sync $(date -u +%Y-%m-%d)" --body-file pr-body.md
+      - name: Open an issue when a game link is broken
+        if: steps.links.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Broken game links found by the weekly check"
+          if gh issue list --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
+            echo "Issue already open."; exit 0
+          fi
+          { echo "The weekly link check failed. Games stay listed until someone decides what to do."; echo; echo '```'; tail -40 link-report.txt; echo '```'; } > issue.md
+          gh issue create --title "$title" --body-file issue.md
